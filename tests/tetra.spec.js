@@ -23,3 +23,36 @@ test('input 30, 35, output 350', async ({page}) => {
     const result = page.locator('#volume');
     await expect(result).toHaveValue(/350/);
 })
+
+test('input 80, 99, output 2640', async ({page}) => {
+    await page.goto(url);
+    
+    await page.locator('#area').fill('80');
+    await page.locator('#height').fill('99');
+    await page.locator('text=Számít').click();
+
+    const result = page.locator('#volume');
+    await expect(result).toHaveValue(/2640/);
+});
+
+test('input 0, 99, output 0', async ({page}) => {
+    await page.goto(url);
+    
+    await page.locator('#area').fill('0');
+    await page.locator('#height').fill('99');
+    await page.locator('text=Számít').click();
+
+    const result = page.locator('#volume');
+    await expect(result).toHaveValue(/0/);
+});
+
+test('input 100, 0, output 0', async ({page}) => {
+    await page.goto(url);
+    
+    await page.locator('#area').fill('100');
+    await page.locator('#height').fill('0');
+    await page.locator('text=Számít').click();
+
+    const result = page.locator('#volume');
+    await expect(result).toHaveValue(/0/);
+});
